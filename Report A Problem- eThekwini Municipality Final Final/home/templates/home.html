@@ -1,0 +1,1300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Northern Cape ServiceConnect - Community Service Delivery System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.3s ease-out;
+        }
+        
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .chat-bubble {
+            max-width: 80%;
+            word-wrap: break-word;
+        }
+        
+        .channel-card {
+            transition: all 0.3s ease;
+        }
+        
+        .channel-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+        
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .northern-cape-accent {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .input-focus:focus {
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+        
+        .loading-dots::after {
+            content: '.';
+            animation: dots 1.5s steps(5, end) infinite;
+        }
+        
+        @keyframes dots {
+            0%, 20% { content: '.'; }
+            40% { content: '..'; }
+            60% { content: '...'; }
+            80%, 100% { content: ''; }
+        }
+        
+        .step-active {
+            background-color: #4f46e5;
+            color: white;
+        }
+        
+        .step-completed {
+            background-color: #10b981;
+            color: white;
+        }
+        
+        .accessibility-high-contrast {
+            filter: contrast(120%);
+        }
+        
+        .screen-reader-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen text-gray-800">
+
+    <!-- Navigation & Header -->
+    <nav class="bg-white shadow-sm border-b border-gray-200 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-3">
+                    <div class="gradient-bg p-2 rounded-lg">
+                        <i data-lucide="map-pin" class="w-6 h-6 text-white"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-gray-900">ServiceConnect</h1>
+                        <p class="text-xs text-gray-500">Northern Cape Province</p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleLanguage()" class="p-2 rounded-lg hover:bg-gray-100 flex items-center space-x-2 text-sm font-medium text-gray-700" aria-label="Change language">
+                        <i data-lucide="globe" class="w-4 h-4"></i>
+                        <span id="current-lang">EN</span>
+                    </button>
+                    <button onclick="toggleAccessibility()" class="p-2 rounded-lg hover:bg-gray-100 text-gray-700" aria-label="Toggle accessibility mode">
+                        <i data-lucide="accessibility" class="w-5 h-5"></i>
+                    </button>
+                    <button onclick="showHelp()" class="p-2 rounded-lg hover:bg-gray-100 text-gray-700" aria-label="Get help">
+                        <i data-lucide="help-circle" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        
+        <!-- Phase 1: Discovery & Channel Selection -->
+        <div id="channel-selection" class="fade-in space-y-8">
+            
+            <!-- Hero Section -->
+            <div class="text-center space-y-4 mb-12">
+                <h2 class="text-3xl font-bold text-gray-900" data-lang="title">Report Municipal Service Issues</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto" data-lang="subtitle">
+                    Helping Northern Cape communities report water, electricity, and sanitation issues quickly and efficiently through your preferred channel.
+                </p>
+                <div class="flex justify-center space-x-2 text-sm text-gray-500">
+                    <span class="flex items-center"><i data-lucide="clock" class="w-4 h-4 mr-1"></i> 24/7 Available</span>
+                    <span>•</span>
+                    <span class="flex items-center"><i data-lucide="shield" class="w-4 h-4 mr-1"></i> Secure & Anonymous</span>
+                    <span>•</span>
+                    <span class="flex items-center"><i data-lucide="zap" class="w-4 h-4 mr-1"></i> Quick Response</span>
+                </div>
+            </div>
+
+            <!-- Double Diamond Explanation -->
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 p-6 mb-8">
+                <h3 class="text-lg font-semibold mb-4 flex items-center">
+                    <i data-lucide="diamond" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                    Our Design Process
+                </h3>
+                <div class="grid md:grid-cols-4 gap-4">
+                    <div class="p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                        <div class="font-semibold text-blue-900 mb-1">Discover</div>
+                        <p class="text-sm text-blue-700">Understanding community needs across Northern Cape municipalities</p>
+                    </div>
+                    <div class="p-4 bg-purple-50 rounded-lg border-l-4 border-purple-500">
+                        <div class="font-semibold text-purple-900 mb-1">Define</div>
+                        <p class="text-sm text-purple-700">Focusing on water, electricity & sanitation service gaps</p>
+                    </div>
+                    <div class="p-4 bg-indigo-50 rounded-lg border-l-4 border-indigo-500">
+                        <div class="font-semibold text-indigo-900 mb-1">Develop</div>
+                        <p class="text-sm text-indigo-700">Multi-channel solution: App, WhatsApp & Call Center</p>
+                    </div>
+                    <div class="p-4 bg-green-50 rounded-lg border-l-4 border-green-500">
+                        <div class="font-semibold text-green-900 mb-1">Deliver</div>
+                        <p class="text-sm text-green-700">Real-time tracking & feedback system</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Channel Selection Cards -->
+            <div class="grid md:grid-cols-3 gap-6">
+                <!-- Mobile App Channel -->
+                <div onclick="selectChannel('mobile')" class="channel-card cursor-pointer bg-white rounded-2xl shadow-md border-2 border-transparent hover:border-indigo-500 p-6 text-center group">
+                    <div class="w-16 h-16 bg-indigo-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="smartphone" class="w-8 h-8 text-indigo-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Mobile App</h3>
+                    <p class="text-gray-600 text-sm mb-4">Best for detailed reports with photos and GPS location</p>
+                    <ul class="text-left text-sm space-y-2 mb-4 text-gray-600">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i> Attach photos</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i> GPS auto-location</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i> Track status</li>
+                    </ul>
+                    <button class="w-full py-2 px-4 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition-colors font-medium">
+                        Open App
+                    </button>
+                </div>
+
+                <!-- WhatsApp Channel -->
+                <div onclick="selectChannel('whatsapp')" class="channel-card cursor-pointer bg-white rounded-2xl shadow-md border-2 border-transparent hover:border-green-500 p-6 text-center group">
+                    <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="message-circle" class="w-8 h-8 text-green-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">WhatsApp</h3>
+                    <p class="text-gray-600 text-sm mb-4">Quick chatbot-assisted reporting without app installation</p>
+                    <ul class="text-left text-sm space-y-2 mb-4 text-gray-600">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i> No download needed</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i> Guided conversation</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i> Instant feedback</li>
+                    </ul>
+                    <button class="w-full py-2 px-4 bg-green-600 text-white rounded-lg hover:bg-green-700 transition-colors font-medium">
+                        Start Chat
+                    </button>
+                </div>
+
+                <!-- Call Center Channel -->
+                <div onclick="selectChannel('callcenter')" class="channel-card cursor-pointer bg-white rounded-2xl shadow-md border-2 border-transparent hover:border-red-500 p-6 text-center group">
+                    <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4 group-hover:scale-110 transition-transform">
+                        <i data-lucide="phone" class="w-8 h-8 text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Call Center</h3>
+                    <p class="text-gray-600 text-sm mb-4">24-hour human support for urgent or complex issues</p>
+                    <ul class="text-left text-sm space-y-2 mb-4 text-gray-600">
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i> 24/7 Available</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i> Human operator</li>
+                        <li class="flex items-center"><i data-lucide="check" class="w-4 h-4 mr-2 text-green-500"></i> Emergency priority</li>
+                    </ul>
+                    <button class="w-full py-2 px-4 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium">
+                        Call Now
+                    </button>
+                </div>
+            </div>
+
+            <!-- Statistics Dashboard -->
+            <div class="mt-12 bg-white rounded-2xl shadow-sm border border-gray-200 p-6">
+                <h3 class="text-lg font-semibold mb-4">Service Delivery Transparency</h3>
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="text-center p-4 bg-gray-50 rounded-lg">
+                        <div class="text-2xl font-bold text-indigo-600">2,451</div>
+                        <div class="text-sm text-gray-600">Issues Resolved</div>
+                    </div>
+                    <div class="text-center p-4 bg-gray-50 rounded-lg">
+                        <div class="text-2xl font-bold text-yellow-600">142</div>
+                        <div class="text-sm text-gray-600">In Progress</div>
+                    </div>
+                    <div class="text-center p-4 bg-gray-50 rounded-lg">
+                        <div class="text-2xl font-bold text-green-600">94%</div>
+                        <div class="text-sm text-gray-600">Satisfaction Rate</div>
+                    </div>
+                    <div class="text-center p-4 bg-gray-50 rounded-lg">
+                        <div class="text-2xl font-bold text-blue-600">4.2 hrs</div>
+                        <div class="text-sm text-gray-600">Avg Response</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MOBILE APP INTERFACE -->
+        <div id="mobile-app" class="hidden fade-in max-w-md mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-200" style="min-height: 800px;">
+            <!-- App Header -->
+            <div class="gradient-bg px-6 py-4 text-white sticky top-0 z-10">
+                <div class="flex items-center justify-between mb-4">
+                    <button onclick="backToChannels()" class="p-2 hover:bg-white/20 rounded-lg transition-colors">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="smartphone" class="w-5 h-5"></i>
+                        <span class="font-semibold">Mobile Report</span>
+                    </div>
+                    <div class="w-9"></div>
+                </div>
+                
+                <!-- Progress Steps -->
+                <div class="flex justify-between items-center mt-2">
+                    <div class="flex-1 flex items-center">
+                        <div id="step-1-indicator" class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium step-active transition-colors">1</div>
+                        <div class="flex-1 h-1 bg-white/30 mx-2 rounded-full overflow-hidden">
+                            <div id="progress-bar" class="h-full bg-white transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div id="step-2-indicator" class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium bg-white/20 transition-colors">2</div>
+                        <div class="flex-1 h-1 bg-white/30 mx-2 rounded-full overflow-hidden">
+                            <div id="progress-bar-2" class="h-full bg-white transition-all duration-500" style="width: 0%"></div>
+                        </div>
+                        <div id="step-3-indicator" class="w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium bg-white/20 transition-colors">3</div>
+                    </div>
+                </div>
+                <div class="flex justify-between text-xs mt-1 text-white/80">
+                    <span>Service</span>
+                    <span>Details</span>
+                    <span>Submit</span>
+                </div>
+            </div>
+
+            <!-- Step 1: Service Selection -->
+            <div id="step-1" class="p-6 space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Select Service Type</h3>
+                    <p class="text-gray-600 text-sm">Choose the category that best describes your issue</p>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="selectService('water')" class="service-btn w-full p-4 border-2 border-gray-200 rounded-xl flex items-center space-x-4 hover:border-blue-500 hover:bg-blue-50 transition-all group text-left" data-service="water">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="droplets" class="w-6 h-6 text-blue-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold text-gray-900">Water Services</div>
+                            <div class="text-sm text-gray-500">Burst pipes, no water, leaks, quality issues</div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                    </button>
+
+                    <button onclick="selectService('electricity')" class="service-btn w-full p-4 border-2 border-gray-200 rounded-xl flex items-center space-x-4 hover:border-yellow-500 hover:bg-yellow-50 transition-all group text-left" data-service="electricity">
+                        <div class="w-12 h-12 bg-yellow-100 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="zap" class="w-6 h-6 text-yellow-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold text-gray-900">Electricity</div>
+                            <div class="text-sm text-gray-500">Power outages, faulty poles, billing issues</div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                    </button>
+
+                    <button onclick="selectService('sanitation')" class="service-btn w-full p-4 border-2 border-gray-200 rounded-xl flex items-center space-x-4 hover:border-green-500 hover:bg-green-50 transition-all group text-left" data-service="sanitation">
+                        <div class="w-12 h-12 bg-green-100 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <i data-lucide="trash-2" class="w-6 h-6 text-green-600"></i>
+                        </div>
+                        <div class="flex-1">
+                            <div class="font-semibold text-gray-900">Sanitation</div>
+                            <div class="text-sm text-gray-500">Blocked drains, refuse collection, toilets</div>
+                        </div>
+                        <i data-lucide="chevron-right" class="w-5 h-5 text-gray-400"></i>
+                    </button>
+                </div>
+
+                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4 flex items-start space-x-3">
+                    <i data-lucide="alert-triangle" class="w-5 h-5 text-yellow-600 flex-shrink-0 mt-0.5"></i>
+                    <div class="text-sm text-yellow-800">
+                        <strong>Emergency?</strong> For life-threatening electrical hazards or major water main bursts, please use the Call Center option for immediate assistance.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 2: Details -->
+            <div id="step-2" class="hidden p-6 space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Incident Details</h3>
+                    <p class="text-gray-600 text-sm">Help us understand the severity and location</p>
+                </div>
+
+                <form id="complaint-form" class="space-y-4">
+                    <!-- Location -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Municipality / Town *</label>
+                        <select id="municipality" required class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 input-focus transition-shadow">
+                            <option value="">Select your area</option>
+                            <option value="frances-baard">Frances Baard (Kimberley, Sol Plaatje)</option>
+                            <option value="john-taolo">John Taolo Gaetsewe (Kuruman, Kathu)</option>
+                            <option value="namakwa">Namakwa (Springbok, Calvinia)</option>
+                            <option value="pixley-ka-seme">Pixley ka Seme (De Aar, Colesberg)</option>
+                            <option value="zf-mgcawu">ZF Mgcawu (Upington, Kakamas)</option>
+                        </select>
+                    </div>
+
+                    <!-- Specific Location -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Street Address / Location *</label>
+                        <div class="relative">
+                            <input type="text" id="address" required placeholder="e.g., 123 Main Street, Kimberley" 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 input-focus transition-shadow pl-10">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-gray-400 absolute left-3 top-3.5"></i>
+                        </div>
+                        <button type="button" onclick="getCurrentLocation()" class="mt-2 text-sm text-indigo-600 flex items-center hover:text-indigo-800">
+                            <i data-lucide="navigation" class="w-4 h-4 mr-1"></i>
+                            Use current location
+                        </button>
+                    </div>
+
+                    <div id="location-status" class="hidden text-sm text-green-600 flex items-center">
+                        <i data-lucide="check-circle" class="w-4 h-4 mr-1"></i>
+                        Location detected: Kimberley CBD (-28.7323, 24.7628)
+                    </div>
+
+                    <!-- Priority -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Priority Level</label>
+                        <div class="grid grid-cols-3 gap-3">
+                            <label class="cursor-pointer">
+                                <input type="radio" name="priority" value="low" class="peer sr-only">
+                                <div class="rounded-lg border-2 border-gray-200 p-3 text-center hover:bg-gray-50 peer-checked:border-green-500 peer-checked:bg-green-50 transition-all">
+                                    <div class="w-3 h-3 rounded-full bg-green-500 mx-auto mb-2"></div>
+                                    <div class="text-sm font-medium">Low</div>
+                                    <div class="text-xs text-gray-500">Non-urgent</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="priority" value="medium" class="peer sr-only" checked>
+                                <div class="rounded-lg border-2 border-gray-200 p-3 text-center hover:bg-gray-50 peer-checked:border-yellow-500 peer-checked:bg-yellow-50 transition-all">
+                                    <div class="w-3 h-3 rounded-full bg-yellow-500 mx-auto mb-2"></div>
+                                    <div class="text-sm font-medium">Medium</div>
+                                    <div class="text-xs text-gray-500">Disruptive</div>
+                                </div>
+                            </label>
+                            <label class="cursor-pointer">
+                                <input type="radio" name="priority" value="high" class="peer sr-only">
+                                <div class="rounded-lg border-2 border-gray-200 p-3 text-center hover:bg-gray-50 peer-checked:border-red-500 peer-checked:bg-red-50 transition-all">
+                                    <div class="w-3 h-3 rounded-full bg-red-500 mx-auto mb-2"></div>
+                                    <div class="text-sm font-medium">High</div>
+                                    <div class="text-xs text-gray-500">Emergency</div>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Description -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Description *</label>
+                        <textarea id="description" rows="3" required placeholder="Describe the issue in detail..."
+                            class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 input-focus transition-shadow"></textarea>
+                        <div class="text-xs text-gray-500 mt-1 flex justify-between">
+                            <span>Min 20 characters</span>
+                            <span id="char-count">0/500</span>
+                        </div>
+                    </div>
+
+                    <!-- Photo Upload -->
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-2">Attach Photo (Optional)</label>
+                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center hover:border-indigo-500 transition-colors cursor-pointer" onclick="document.getElementById('photo-upload').click()">
+                            <input type="file" id="photo-upload" accept="image/*" class="hidden" onchange="handlePhotoUpload(this)">
+                            <div id="upload-placeholder">
+                                <i data-lucide="camera" class="w-8 h-8 text-gray-400 mx-auto mb-2"></i>
+                                <p class="text-sm text-gray-600">Tap to take photo or upload</p>
+                                <p class="text-xs text-gray-400 mt-1">JPG, PNG up to 10MB</p>
+                            </div>
+                            <div id="upload-preview" class="hidden">
+                                <img id="preview-image" class="max-h-32 mx-auto rounded-lg mb-2" />
+                                <button type="button" onclick="event.stopPropagation(); removePhoto()" class="text-sm text-red-600 hover:text-red-800">Remove photo</button>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Step 3: Contact & Submit -->
+            <div id="step-3" class="hidden p-6 space-y-6">
+                <div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Contact Information</h3>
+                    <p class="text-gray-600 text-sm">How can we reach you for updates?</p>
+                </div>
+
+                <form class="space-y-4" onsubmit="submitComplaint(event)">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Full Name *</label>
+                        <div class="relative">
+                            <input type="text" required placeholder="John Doe" 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 input-focus transition-shadow pl-10">
+                            <i data-lucide="user" class="w-5 h-5 text-gray-400 absolute left-3 top-3.5"></i>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Phone Number *</label>
+                        <div class="relative">
+                            <input type="tel" required placeholder="082 123 4567" pattern="[0-9\s\-\+\(\)]+" 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 input-focus transition-shadow pl-10">
+                            <i data-lucide="phone" class="w-5 h-5 text-gray-400 absolute left-3 top-3.5"></i>
+                        </div>
+                        <p class="text-xs text-gray-500 mt-1">Used for SMS updates on your complaint</p>
+                    </div>
+
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email (Optional)</label>
+                        <div class="relative">
+                            <input type="email" placeholder="john@example.com" 
+                                class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 input-focus transition-shadow pl-10">
+                            <i data-lucide="mail" class="w-5 h-5 text-gray-400 absolute left-3 top-3.5"></i>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start space-x-3 pt-2">
+                        <input type="checkbox" id="anonymous" class="mt-1 h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded">
+                        <label for="anonymous" class="text-sm text-gray-700">
+                            Report anonymously (we will still SMS you updates but won't share your identity publicly)
+                        </label>
+                    </div>
+
+                    <div class="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800">
+                        <div class="flex items-start space-x-2">
+                            <i data-lucide="shield" class="w-5 h-5 flex-shrink-0 mt-0.5"></i>
+                            <div>
+                                <strong>Privacy Protection</strong>
+                                <p class="mt-1">Your personal information is protected under POPIA and will only be used for service delivery purposes.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-4 bg-indigo-600 text-white rounded-xl font-semibold hover:bg-indigo-700 active:scale-95 transition-all flex items-center justify-center space-x-2 shadow-lg shadow-indigo-200">
+                        <span>Submit Complaint</span>
+                        <i data-lucide="send" class="w-5 h-5"></i>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Success Screen -->
+            <div id="success-screen" class="hidden p-6 text-center space-y-6">
+                <div class="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto">
+                    <i data-lucide="check-circle" class="w-10 h-10 text-green-600"></i>
+                </div>
+                
+                <div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-2">Complaint Submitted!</h3>
+                    <p class="text-gray-600">Your reference number is:</p>
+                    <div class="text-3xl font-mono font-bold text-indigo-600 mt-2 mb-4">NC-2024-78521</div>
+                    <p class="text-sm text-gray-600">SMS confirmation sent to your phone</p>
+                </div>
+
+                <div class="bg-gray-50 rounded-xl p-4 text-left space-y-3">
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Expected Response:</span>
+                        <span class="font-semibold text-gray-900">24-48 hours</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Priority:</span>
+                        <span class="font-semibold text-yellow-600">Medium</span>
+                    </div>
+                    <div class="flex justify-between text-sm">
+                        <span class="text-gray-600">Status:</span>
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
+                            Received
+                        </span>
+                    </div>
+                </div>
+
+                <div class="space-y-3">
+                    <button onclick="trackComplaint()" class="w-full py-3 border-2 border-indigo-600 text-indigo-600 rounded-xl font-semibold hover:bg-indigo-50 transition-colors">
+                        Track Progress
+                    </button>
+                    <button onclick="backToChannels()" class="w-full py-3 text-gray-600 hover:text-gray-900 font-medium">
+                        Submit Another Report
+                    </button>
+                </div>
+            </div>
+
+            <!-- Navigation Footer -->
+            <div id="app-footer" class="p-4 border-t border-gray-200 bg-gray-50 flex justify-between">
+                <button onclick="prevStep()" id="prev-btn" class="px-4 py-2 text-gray-600 font-medium disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    Back
+                </button>
+                <button onclick="nextStep()" id="next-btn" class="px-6 py-2 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed" disabled>
+                    Next
+                </button>
+            </div>
+        </div>
+
+        <!-- WHATSAPP CHATBOT INTERFACE -->
+        <div id="whatsapp-interface" class="hidden fade-in max-w-md mx-auto bg-[#e5ddd5] rounded-3xl shadow-2xl overflow-hidden border border-gray-300" style="min-height: 800px;">
+            <!-- Chat Header -->
+            <div class="bg-[#075e54] text-white px-4 py-3 flex items-center space-x-3 sticky top-0 z-10">
+                <button onclick="backToChannels()" class="p-2 hover:bg-white/20 rounded-full">
+                    <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                </button>
+                <div class="w-10 h-10 bg-gray-300 rounded-full flex items-center justify-center">
+                    <i data-lucide="message-circle" class="w-6 h-6 text-[#075e54]"></i>
+                </div>
+                <div class="flex-1">
+                    <div class="font-semibold">NC Service Bot</div>
+                    <div class="text-xs text-green-300 flex items-center">
+                        <span class="w-2 h-2 bg-green-400 rounded-full mr-1"></span>
+                        Online
+                    </div>
+                </div>
+                <button class="p-2 hover:bg-white/20 rounded-full">
+                    <i data-lucide="more-vertical" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Chat Messages -->
+            <div id="chat-messages" class="p-4 space-y-4 h-[600px] overflow-y-auto bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjZjNkM2IzIiBmaWxsLW9wYWNpdHk9IjAuMSIvPgo8L3N2Zz4=')]">
+                <!-- Welcome Message -->
+                <div class="flex items-end space-x-2">
+                    <div class="bg-white p-3 rounded-2xl rounded-bl-none shadow-sm chat-bubble">
+                        <p class="text-gray-800">Hello! 👋 Welcome to Northern Cape ServiceConnect.</p>
+                        <p class="text-gray-800 mt-2">I can help you report issues with:</p>
+                        <ul class="mt-1 ml-4 text-gray-700">
+                            <li>• 💧 Water services</li>
+                            <li>• ⚡ Electricity</li>
+                            <li>• 🗑️ Sanitation</li>
+                        </ul>
+                        <p class="text-gray-800 mt-2">Type <strong>1</strong>, <strong>2</strong>, or <strong>3</strong> to select, or describe your issue.</p>
+                        <span class="text-xs text-gray-400 mt-2 block">Today ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Replies -->
+            <div id="quick-replies" class="px-4 py-2 bg-white border-t border-gray-200 flex space-x-2 overflow-x-auto">
+                <button onclick="sendQuickReply('1')" class="px-4 py-2 bg-gray-100 rounded-full text-sm text-gray-700 whitespace-nowrap hover:bg-gray-200">
+                    1. Water
+                </button>
+                <button onclick="sendQuickReply('2')" class="px-4 py-2 bg-gray-100 rounded-full text-sm text-gray-700 whitespace-nowrap hover:bg-gray-200">
+                    2. Electricity
+                </button>
+                <button onclick="sendQuickReply('3')" class="px-4 py-2 bg-gray-100 rounded-full text-sm text-gray-700 whitespace-nowrap hover:bg-gray-200">
+                    3. Sanitation
+                </button>
+                <button onclick="sendQuickReply('Emergency')" class="px-4 py-2 bg-red-100 rounded-full text-sm text-red-700 whitespace-nowrap hover:bg-red-200">
+                    🚨 Emergency
+                </button>
+            </div>
+
+            <!-- Input Area -->
+            <div class="bg-[#f0f0f0] p-3 flex items-center space-x-2">
+                <button class="p-2 text-gray-600 hover:bg-gray-200 rounded-full">
+                    <i data-lucide="paperclip" class="w-5 h-5"></i>
+                </button>
+                <button class="p-2 text-gray-600 hover:bg-gray-200 rounded-full">
+                    <i data-lucide="camera" class="w-5 h-5"></i>
+                </button>
+                <input type="text" id="chat-input" placeholder="Type a message..." 
+                    class="flex-1 px-4 py-2 rounded-full border border-gray-300 focus:outline-none focus:border-[#075e54]"
+                    onkeypress="if(event.key==='Enter') sendMessage()">
+                <button onclick="sendMessage()" class="p-2 bg-[#075e54] text-white rounded-full hover:bg-[#054d44] transition-colors">
+                    <i data-lucide="send" class="w-5 h-5"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- CALL CENTER INTERFACE -->
+        <div id="callcenter-interface" class="hidden fade-in max-w-2xl mx-auto bg-white rounded-3xl shadow-2xl overflow-hidden border border-gray-200">
+            <!-- Call Header -->
+            <div class="bg-red-600 text-white px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center space-x-3">
+                        <button onclick="backToChannels()" class="p-2 hover:bg-white/20 rounded-lg">
+                            <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                        </button>
+                        <div>
+                            <h2 class="text-xl font-bold">24-Hour Call Center</h2>
+                            <p class="text-sm text-red-100">Northern Cape Municipal Services</p>
+                        </div>
+                    </div>
+                    <div class="text-right">
+                        <div class="text-2xl font-bold">0800 123 456</div>
+                        <div class="text-sm text-red-100">Toll Free</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 space-y-6">
+                <!-- Emergency Status -->
+                <div class="bg-red-50 border-l-4 border-red-500 p-4 rounded-r-lg">
+                    <div class="flex items-start space-x-3">
+                        <i data-lucide="alert-circle" class="w-6 h-6 text-red-600 flex-shrink-0"></i>
+                        <div>
+                            <h3 class="font-semibold text-red-900">Emergency Services Available</h3>
+                            <p class="text-sm text-red-800 mt-1">For hazardous electrical faults, major water main breaks, or sanitation emergencies affecting public health.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <!-- Left Column: Call Simulation -->
+                    <div class="space-y-4">
+                        <h3 class="font-semibold text-gray-900 flex items-center">
+                            <i data-lucide="phone-call" class="w-5 h-5 mr-2 text-red-600"></i>
+                            Call Simulation
+                        </h3>
+                        
+                        <div class="bg-gray-100 rounded-xl p-6 text-center space-y-4">
+                            <div id="call-status" class="text-lg font-medium text-gray-700">Ready to call</div>
+                            <div id="call-timer" class="text-3xl font-mono font-bold text-gray-900">00:00</div>
+                            
+                            <button onclick="toggleCall()" id="call-btn" class="w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto hover:bg-green-600 transition-colors shadow-lg">
+                                <i data-lucide="phone" class="w-8 h-8 text-white"></i>
+                            </button>
+                            
+                            <div class="flex justify-center space-x-4 pt-2">
+                                <button class="p-3 bg-gray-200 rounded-full text-gray-600 hover:bg-gray-300">
+                                    <i data-lucide="volume-2" class="w-5 h-5"></i>
+                                </button>
+                                <button class="p-3 bg-gray-200 rounded-full text-gray-600 hover:bg-gray-300">
+                                    <i data-lucide="mic" class="w-5 h-5"></i>
+                                </button>
+                                <button class="p-3 bg-gray-200 rounded-full text-gray-600 hover:bg-gray-300">
+                                    <i data-lucide="keypad" class="w-5 h-5"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- IVR Menu Preview -->
+                        <div class="bg-white border border-gray-200 rounded-xl p-4">
+                            <h4 class="font-medium text-gray-900 mb-3">Phone Menu (IVR)</h4>
+                            <ul class="space-y-2 text-sm">
+                                <li class="flex items-center space-x-2">
+                                    <span class="w-6 h-6 bg-gray-100 rounded flex items-center justify-center text-xs font-bold">1</span>
+                                    <span class="text-gray-700">Report Water Issue</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="w-6 h-6 bg-gray-100 rounded flex items-center justify-center text-xs font-bold">2</span>
+                                    <span class="text-gray-700">Report Electricity Issue</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="w-6 h-6 bg-gray-100 rounded flex items-center justify-center text-xs font-bold">3</span>
+                                    <span class="text-gray-700">Report Sanitation Issue</span>
+                                </li>
+                                <li class="flex items-center space-x-2">
+                                    <span class="w-6 h-6 bg-gray-100 rounded flex items-center justify-center text-xs font-bold">0</span>
+                                    <span class="text-gray-700">Speak to Operator</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Agent Script/Form -->
+                    <div class="space-y-4">
+                        <h3 class="font-semibold text-gray-900 flex items-center">
+                            <i data-lucide="headphones" class="w-5 h-5 mr-2 text-indigo-600"></i>
+                            Agent Interface (Preview)
+                        </h3>
+                        
+                        <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-4">
+                            <div class="text-xs font-semibold text-indigo-900 uppercase tracking-wider mb-2">Active Call Info</div>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Caller ID:</span>
+                                    <span class="font-mono">082***4567</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Location:</span>
+                                    <span>Kimberley, Sol Plaatje</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-600">Queue:</span>
+                                    <span class="text-green-600 font-medium">Answered</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <form class="space-y-3" onsubmit="submitCallReport(event)">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Service Type</label>
+                                <select class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500">
+                                    <option>Water - Burst Pipe</option>
+                                    <option>Electricity - Power Outage</option>
+                                    <option>Sanitation - Blocked Drain</option>
+                                </select>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Priority</label>
+                                <div class="flex space-x-2">
+                                    <button type="button" class="flex-1 py-2 px-3 border border-gray-300 rounded-lg text-sm hover:bg-gray-50">Low</button>
+                                    <button type="button" class="flex-1 py-2 px-3 border border-yellow-500 bg-yellow-50 text-yellow-700 rounded-lg text-sm">Medium</button>
+                                    <button type="button" class="flex-1 py-2 px-3 border border-red-500 text-red-600 rounded-lg text-sm hover:bg-red-50">High</button>
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-sm font-medium text-gray-700 mb-1">Notes</label>
+                                <textarea rows="3" class="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm focus:ring-2 focus:ring-red-500 focus:border-red-500" placeholder="Caller reported..."></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-2 bg-red-600 text-white rounded-lg font-medium hover:bg-red-700 transition-colors">
+                                Create Ticket & End Call
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Call Center Features -->
+                <div class="grid grid-cols-3 gap-4 pt-4 border-t border-gray-200">
+                    <div class="text-center p-4">
+                        <i data-lucide="languages" class="w-6 h-6 text-gray-600 mx-auto mb-2"></i>
+                        <div class="text-sm font-medium text-gray-900">Multi-language</div>
+                        <div class="text-xs text-gray-500">English, Afrikaans, Setswana</div>
+                    </div>
+                    <div class="text-center p-4">
+                        <i data-lucide="history" class="w-6 h-6 text-gray-600 mx-auto mb-2"></i>
+                        <div class="text-sm font-medium text-gray-900">Call Back</div>
+                        <div class="text-xs text-gray-500">Request return call</div>
+                    </div>
+                    <div class="text-center p-4">
+                        <i data-lucide="file-text" class="w-6 h-6 text-gray-600 mx-auto mb-2"></i>
+                        <div class="text-sm font-medium text-gray-900">Reference SMS</div>
+                        <div class="text-xs text-gray-500">Sent immediately</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tracking Dashboard (Shared) -->
+        <div id="tracking-dashboard" class="hidden fade-in max-w-4xl mx-auto bg-white rounded-2xl shadow-lg border border-gray-200 p-6">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h2 class="text-2xl font-bold text-gray-900">Track Your Complaint</h2>
+                    <p class="text-gray-600">Enter your reference number to check status</p>
+                </div>
+                <button onclick="backToChannels()" class="p-2 hover:bg-gray-100 rounded-lg">
+                    <i data-lucide="x" class="w-6 h-6 text-gray-500"></i>
+                </button>
+            </div>
+
+            <div class="flex space-x-4 mb-8">
+                <input type="text" placeholder="Enter reference (e.g., NC-2024-78521)" 
+                    class="flex-1 px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500">
+                <button onclick="searchComplaint()" class="px-6 py-3 bg-indigo-600 text-white rounded-lg font-medium hover:bg-indigo-700">
+                    Search
+                </button>
+            </div>
+
+            <!-- Sample Tracking Result -->
+            <div class="border border-gray-200 rounded-xl p-6 bg-gray-50">
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <div class="text-sm text-gray-500 mb-1">Reference Number</div>
+                        <div class="text-2xl font-bold text-gray-900">NC-2024-78521</div>
+                    </div>
+                    <span class="px-4 py-2 bg-yellow-100 text-yellow-800 rounded-full text-sm font-medium">
+                        In Progress
+                    </span>
+                </div>
+
+                <!-- Timeline -->
+                <div class="relative">
+                    <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-gray-300"></div>
+                    
+                    <div class="relative flex items-start mb-6">
+                        <div class="absolute left-2 w-4 h-4 bg-green-500 rounded-full border-4 border-white shadow"></div>
+                        <div class="ml-10">
+                            <div class="font-semibold text-gray-900">Complaint Received</div>
+                            <div class="text-sm text-gray-600">Automated confirmation sent via SMS</div>
+                            <div class="text-xs text-gray-400 mt-1">Today, 14:32</div>
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-start mb-6">
+                        <div class="absolute left-2 w-4 h-4 bg-green-500 rounded-full border-4 border-white shadow"></div>
+                        <div class="ml-10">
+                            <div class="font-semibold text-gray-900">Assigned to Department</div>
+                            <div class="text-sm text-gray-600">Water & Sanitation - Kimberley Zone 3</div>
+                            <div class="text-xs text-gray-400 mt-1">Today, 14:45</div>
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-start mb-6">
+                        <div class="absolute left-2 w-4 h-4 bg-yellow-500 rounded-full border-4 border-white shadow animate-pulse"></div>
+                        <div class="ml-10">
+                            <div class="font-semibold text-gray-900">Team Dispatched</div>
+                            <div class="text-sm text-gray-600">Technician en route to location</div>
+                            <div class="text-xs text-gray-400 mt-1">Today, 15:10</div>
+                        </div>
+                    </div>
+
+                    <div class="relative flex items-start opacity-50">
+                        <div class="absolute left-2 w-4 h-4 bg-gray-300 rounded-full border-4 border-white"></div>
+                        <div class="ml-10">
+                            <div class="font-semibold text-gray-900">Resolution</div>
+                            <div class="text-sm text-gray-600">Pending completion</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-gray-200 flex justify-between items-center">
+                    <div class="flex items-center space-x-2">
+                        <i data-lucide="user" class="w-5 h-5 text-gray-400"></i>
+                        <span class="text-sm text-gray-600">Assigned to: Technician J. Mokoena</span>
+                    </div>
+                    <button class="text-indigo-600 text-sm font-medium hover:text-indigo-800">
+                        Download Report
+                    </button>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-12 py-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid md:grid-cols-3 gap-8 text-sm text-gray-600">
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-2">Northern Cape ServiceConnect</h4>
+                    <p>A citizen-centric service delivery platform designed using the Double Diamond methodology and Interaction Design Lifecycle.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-2">Contact</h4>
+                    <p>Email: support@ncservice.gov.za</p>
+                    <p>Phone: 0800 123 456 (Toll Free)</p>
+                    <p>WhatsApp: 082 123 4567</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-900 mb-2">Design Principles</h4>
+                    <ul class="space-y-1">
+                        <li>• User-Centered Design</li>
+                        <li>• Accessibility First</li>
+                        <li>• Multi-channel Access</li>
+                        <li>• Transparency & Feedback</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="mt-8 pt-8 border-t border-gray-200 text-center text-xs text-gray-500">
+                © 2024 Northern Cape Provincial Government. All rights reserved. | POPIA Compliant
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // State Management
+        let currentStep = 1;
+        let selectedService = null;
+        let currentChannel = null;
+        let whatsappStep = 0;
+        let callActive = false;
+        let callTimer = null;
+        let callSeconds = 0;
+        let language = 'en';
+
+        // Language support
+        const translations = {
+            en: {
+                title: "Report Municipal Service Issues",
+                subtitle: "Helping Northern Cape communities report water, electricity, and sanitation issues quickly and efficiently through your preferred channel."
+            },
+            af: {
+                title: "Rapporteer Munisipale Dienskwessies",
+                subtitle: "Help Noord-Kaap gemeenskappe om water, elektrisiteit en sanitasiekwessies vinnig en doeltreffend deur u voorkeurkanaal aan te meld."
+            },
+            tn: {
+                title: "Tsebisa Mathata a Tirelo ya Boraselo",
+                subtitle: "Thusa baagi baPorofense ya Northern Cape go tsebisa mathata a meetse, motlakase le ditšhielwa ka bonako le ka tsela e e thusang."
+            }
+        };
+
+        // Channel Selection
+        function selectChannel(channel) {
+            currentChannel = channel;
+            document.getElementById('channel-selection').classList.add('hidden');
+            
+            if (channel === 'mobile') {
+                document.getElementById('mobile-app').classList.remove('hidden');
+                resetMobileApp();
+            } else if (channel === 'whatsapp') {
+                document.getElementById('whatsapp-interface').classList.remove('hidden');
+                resetWhatsApp();
+            } else if (channel === 'callcenter') {
+                document.getElementById('callcenter-interface').classList.remove('hidden');
+                resetCallCenter();
+            }
+            
+            lucide.createIcons();
+        }
+
+        function backToChannels() {
+            document.getElementById('channel-selection').classList.remove('hidden');
+            document.getElementById('mobile-app').classList.add('hidden');
+            document.getElementById('whatsapp-interface').classList.add('hidden');
+            document.getElementById('callcenter-interface').classList.add('hidden');
+            document.getElementById('tracking-dashboard').classList.add('hidden');
+            
+            // Reset all interfaces
+            resetMobileApp();
+            resetWhatsApp();
+            resetCallCenter();
+        }
+
+        // Mobile App Functions
+        function resetMobileApp() {
+            currentStep = 1;
+            selectedService = null;
+            showStep(1);
+            document.getElementById('complaint-form').reset();
+            document.getElementById('upload-preview').classList.add('hidden');
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+            document.getElementById('location-status').classList.add('hidden');
+            updateProgress();
+        }
+
+        function selectService(service) {
+            selectedService = service;
+            document.querySelectorAll('.service-btn').forEach(btn => {
+                btn.classList.remove('border-indigo-500', 'bg-indigo-50');
+                btn.classList.add('border-gray-200');
+            });
+            event.currentTarget.classList.remove('border-gray-200');
+            event.currentTarget.classList.add('border-indigo-500', 'bg-indigo-50');
+            document.getElementById('next-btn').disabled = false;
+            lucide.createIcons();
+        }
+
+        function showStep(step) {
+            document.getElementById('step-1').classList.add('hidden');
+            document.getElementById('step-2').classList.add('hidden');
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('success-screen').classList.add('hidden');
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            
+            // Update indicators
+            document.getElementById('step-1-indicator').className = `w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${step >= 1 ? (step > 1 ? 'step-completed' : 'step-active') : 'bg-white/20'}`;
+            document.getElementById('step-2-indicator').className = `w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${step >= 2 ? (step > 2 ? 'step-completed' : 'step-active') : 'bg-white/20'}`;
+            document.getElementById('step-3-indicator').className = `w-8 h-8 rounded-full flex items-center justify-center text-sm font-medium transition-colors ${step >= 3 ? 'step-active' : 'bg-white/20'}`;
+            
+            // Update buttons
+            document.getElementById('prev-btn').disabled = step === 1;
+            document.getElementById('next-btn').disabled = (step === 1 && !selectedService) || step === 3;
+            if (step === 3) {
+                document.getElementById('next-btn').classList.add('hidden');
+            } else {
+                document.getElementById('next-btn').classList.remove('hidden');
+            }
+            
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const progress = ((currentStep - 1) / 2) * 100;
+            document.getElementById('progress-bar').style.width = `${Math.min(progress, 100)}%`;
+            document.getElementById('progress-bar-2').style.width = progress > 50 ? `${(progress - 50) * 2}%` : '0%';
+        }
+
+        function nextStep() {
+            if (currentStep < 3 && (currentStep !== 1 || selectedService)) {
+                currentStep++;
+                showStep(currentStep);
+            }
+        }
+
+        function prevStep() {
+            if (currentStep > 1) {
+                currentStep--;
+                showStep(currentStep);
+            }
+        }
+
+        function getCurrentLocation() {
+            const btn = event.currentTarget;
+            const originalText = btn.innerHTML;
+            btn.innerHTML = '<span class="loading-dots">Detecting</span>';
+            btn.disabled = true;
+            
+            setTimeout(() => {
+                document.getElementById('location-status').classList.remove('hidden');
+                btn.innerHTML = originalText;
+                btn.disabled = false;
+            }, 1500);
+        }
+
+        function handlePhotoUpload(input) {
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById('preview-image').src = e.target.result;
+                    document.getElementById('upload-placeholder').classList.add('hidden');
+                    document.getElementById('upload-preview').classList.remove('hidden');
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        function removePhoto() {
+            document.getElementById('photo-upload').value = '';
+            document.getElementById('upload-placeholder').classList.remove('hidden');
+            document.getElementById('upload-preview').classList.add('hidden');
+        }
+
+        // Character count for description
+        document.getElementById('description')?.addEventListener('input', function() {
+            const count = this.value.length;
+            document.getElementById('char-count').textContent = `${count}/500`;
+        });
+
+        function submitComplaint(event) {
+            event.preventDefault();
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('success-screen').classList.remove('hidden');
+            document.getElementById('app-footer').classList.add('hidden');
+            lucide.createIcons();
+        }
+
+        function trackComplaint() {
+            document.getElementById('mobile-app').classList.add('hidden');
+            document.getElementById('tracking-dashboard').classList.remove('hidden');
+        }
+
+        // WhatsApp Chat Functions
+        function resetWhatsApp() {
+            const messages = document.getElementById('chat-messages');
+            messages.innerHTML = `
+                <div class="flex items-end space-x-2">
+                    <div class="bg-white p-3 rounded-2xl rounded-bl-none shadow-sm chat-bubble">
+                        <p class="text-gray-800">Hello! 👋 Welcome to Northern Cape ServiceConnect.</p>
+                        <p class="text-gray-800 mt-2">I can help you report issues with:</p>
+                        <ul class="mt-1 ml-4 text-gray-700">
+                            <li>• 💧 Water services</li>
+                            <li>• ⚡ Electricity</li>
+                            <li>• 🗑️ Sanitation</li>
+                        </ul>
+                        <p class="text-gray-800 mt-2">Type <strong>1</strong>, <strong>2</strong>, or <strong>3</strong> to select, or describe your issue.</p>
+                        <span class="text-xs text-gray-400 mt-2 block">Today ${new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})}</span>
+                    </div>
+                </div>
+            `;
+            whatsappStep = 0;
+        }
+
+        function sendQuickReply(text) {
+            document.getElementById('chat-input').value = text;
+            sendMessage();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+            
+            // Add user message
+            addMessage(text, 'user');
+            input.value = '';
+            
+            // Simulate bot response
+            setTimeout(() => {
+                processBotResponse(text);
+            }, 1000);
+        }
+
+        function addMessage(text, sender) {
+            const messages = document.getElementById('chat-messages');
+            const time = new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'});
+            
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `flex items-end space-x-2 ${sender === 'user' ? 'justify-end' : ''} slide-in`;
+            
+            if (sender === 'user') {
+                messageDiv.innerHTML = `
+                    <div class="bg-[#dcf8c6] p-3 rounded-2xl rounded-br-none shadow-sm chat-bubble">
+                        <p class="text-gray-800">${text}</p>
+                        <span class="text-xs text-gray-500 mt-1 block flex items-center justify-end">
+                            ${time} <i data-lucide="check-check" class="w-3 h-3 ml-1 text-blue-500"></i>
+                        </span>
+                    </div>
+                `;
+            } else {
+                messageDiv.innerHTML = `
+                    <div class="bg-white p-3 rounded-2xl rounded-bl-none shadow-sm chat-bubble">
+                        <p class="text-gray-800">${text}</p>
+                        <span class="text-xs text-gray-400 mt-1 block">${time}</span>
+                    </div>
+                `;
+            }
+            
+            messages.appendChild(messageDiv);
+            messages.scrollTop = messages.scrollHeight;
+            lucide.createIcons();
+        }
+
+        function processBotResponse(userText) {
+            const text = userText.toLowerCase();
+            let response = '';
+            
+            if (whatsappStep === 0) {
+                if (text.includes('1') || text.includes('water')) {
+                    response = "You've selected <strong>Water Services</strong>. 💧<br><br>Please tell me:<br>1. Your location (town/street)<br>2. What is the issue?<br>3. How long has it been happening?";
+                    whatsappStep = 1;
+                } else if (text.includes('2') || text.includes('electricity') || text.includes('power')) {
+                    response = "You've selected <strong>Electricity</strong>. ⚡<br><br>Is this:<br>A) Complete power outage<br>B) Partial outage (some lights)<br>C) Electrical fault/hazard<br><br>Please reply with A, B, or C.";
+                    whatsappStep = 1;
+                } else if (text.includes('3') || text.includes('sanitation') || text.includes('toilet') || text.includes('drain')) {
+                    response = "You've selected <strong>Sanitation</strong>. 🗑️<br><br>Please describe the issue and provide your street address for the team.";
+                    whatsappStep = 1;
+                } else if (text.includes('emergency')) {
+                    response = "🚨 <strong>Emergency detected!</strong><br><br>For immediate assistance, please call our 24-hour hotline:<br><strong>0800 123 456</strong><br><br>Or stay on this chat for priority handling.";
+                } else {
+                    response = "I didn't understand that. Please type:<br><strong>1</strong> for Water<br><strong>2</strong> for Electricity<br><strong>3</strong> for Sanitation<br><br>Or type <strong>Emergency</strong> for urgent issues.";
+                }
+            } else if (whatsappStep === 1) {
+                response = "Thank you for the details. 📍<br><br>Can you share your phone number so we can SMS you updates?<br><br>(Type your number starting with 0...)";
+                whatsappStep = 2;
+            } else if (whatsappStep === 2) {
+                response = "Perfect! ✅<br><br>Your complaint has been logged.<br><strong>Reference: NC-2024-89123</strong><br><br>SMS confirmation sent to " + userText + ".<br><br>Type <strong>Track</strong> to check status anytime.";
+                whatsappStep = 3;
+                
+                // Add tracking quick reply
+                setTimeout(() => {
+                    document.getElementById('quick-replies').innerHTML = `
+                        <button onclick="sendQuickReply('Track')" class="px-4 py-2 bg-gray-100 rounded-full text-sm text-gray-700 whitespace-nowrap hover:bg-gray-200">
+                            Track Complaint
+                        </button>
+                        <button onclick="sendQuickReply('New')" class="px-4 py-2 bg-gray-100 rounded-full text-sm text-gray-700 whitespace-nowrap hover:bg-gray-200">
+                            New Report
+                        </button>
+                    `;
+                }, 500);
+            } else if (whatsappStep === 3 && text.includes('track')) {
+                response = "📊 <strong>Status Update</strong><br><br>Reference: <strong>NC-2024-89123</strong><br>Status: <strong>In Progress</strong> 🟡<br><br>Assigned to: Water Dept - Zone 3<br>Expected: Tomorrow by 5 PM<br><br>Type <strong>New</strong> to report another issue.";
+            } else if (text.includes('new')) {
+                resetWhatsApp();
+                return;
+            } else {
+                response = "Thank you for that information. Is there anything else you'd like to add about this issue? If not, type <strong>Done</strong> to submit.";
+            }
+            
+            addMessage(response, 'bot');
+        }
+
+        // Call Center Functions
+        function resetCallCenter() {
+            callActive = false;
+            callSeconds = 0;
+            clearInterval(callTimer);
+            document.getElementById('call-status').textContent = 'Ready to call';
+            document.getElementById('call-timer').textContent = '00:00';
+            document.getElementById('call-btn').className = 'w-16 h-16 bg-green-500 rounded-full flex items-center justify-center mx-auto hover:bg-green-600 transition-colors shadow-lg';
+            document.getElementById('call-btn').innerHTML = '<i data-lucide="phone" class="w-8 h-8 text-white"></i>';
+        }
+
+        function toggleCall() {
+            if (!callActive) {
+                // Start call
+                callActive = true;
+                document.getElementById('call-status').textContent = 'Calling...';
+                document.getElementById('call-btn').className = 'w-16 h-16 bg-red-500 rounded-full flex items-center justify-center mx-auto hover:bg-red-600 transition-colors shadow-lg animate-pulse';
+                document.getElementById('call-btn').innerHTML = '<i data-lucide="phone-off" class="w-8 h-8 text-white"></i>';
+                
+                // Simulate connection
+                setTimeout(() => {
+                    document.getElementById('call-status').textContent = 'Connected - Speaking to Agent';
+                    document.getElementById('call-btn').classList.remove('animate-pulse');
+                    startCallTimer();
+                }, 2000);
+            } else {
+                // End call
+                endCall();
+            }
+            lucide.createIcons();
+        }
+
+        function startCallTimer() {
+            callTimer = setInterval(() => {
+                callSeconds++;
+                const mins = Math.floor(callSeconds / 60).toString().padStart(2, '0');
+                const secs = (callSeconds % 60).toString().padStart(2, '0');
+                document.getElementById('call-timer').textContent = `${mins}:${secs}`;
+            }, 1000);
+        }
+
+        function endCall() {
+            callActive = false;
+            clearInterval(callTimer);
+            document.getElementById('call-status').textContent = 'Call Ended';
+            setTimeout(() => {
+                resetCallCenter();
+            }, 2000);
+        }
+
+        function submitCallReport(event) {
+            event.preventDefault();
+            alert('Ticket created successfully! Reference: NC-2024-99988');
+            endCall();
+        }
+
+        // Tracking Functions
+        function searchComplaint() {
+            // Simulate search - in real app, this would fetch from API
+            alert('Searching for complaint...');
+        }
+
+        // Accessibility & Language
+        function toggleLanguage() {
+            const langs = ['en', 'af', 'tn'];
+            const currentIndex = langs.indexOf(language);
+            language = langs[(currentIndex + 1) % langs.length];
+            
+            document.getElementById('current-lang').textContent = language.toUpperCase();
+            
+            // Update text content based on language
+            const t = translations[language];
+            if (t) {
+                document.querySelector('[data-lang="title"]').textContent = t.title;
+                document.querySelector('[data-lang="subtitle"]').textContent = t.subtitle;
+            }
+        }
+
+        function toggleAccessibility() {
+            document.body.classList.toggle('accessibility-high-contrast');
+            const isHighContrast = document.body.classList.contains('accessibility-high-contrast');
+            alert(isHighContrast ? 'High contrast mode enabled' : 'High contrast mode disabled');
+        }
+
+        function showHelp() {
+            alert('Help & Support:\n\n1. Mobile App: Best for detailed reports with photos\n2. WhatsApp: Quick reporting without installation\n3. Call Center: 24/7 human support for emergencies\n\nFor technical issues, email: support@ncservice.gov.za');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Any initialization code
+            console.log('Northern Cape ServiceConnect loaded');
+        });
+    </script>
+</body>
+</html>
